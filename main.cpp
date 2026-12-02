@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <filesystem>
 #include <cstdlib>
 #include <iostream>
@@ -30,8 +31,13 @@
      // prints current working directory after checking for error
      std::system("pwd");
    };
-
 };
+
+static void clear() {
+    std::cout << "\033[2J" << "\033[1;1H" << std::flush; // using ANSI escape sequences to clear terminal instead of doing
+  // it by std::system
+}
+
 
 int main() {
   {
@@ -44,6 +50,9 @@ int main() {
       // changes the conditional to check if the input is "cd" or "cd " to make the if's in the function work as intended also removed test help if block
       if (input == "cd" || input.starts_with("cd ")) {
         cd(input);
+      }
+      else if (input == "clear") {
+        clear();
       }
       else {
         std::system(input.c_str());
