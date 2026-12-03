@@ -3,6 +3,8 @@ project(testlearn)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(testlearn main.cpp)
+add_executable(testlearn main.cpp
+        builtins.h
+        builtins.cpp)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

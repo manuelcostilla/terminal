@@ -1,42 +1,8 @@
-#include <algorithm>
-#include <filesystem>
+#include "builtins.h"
+
 #include <cstdlib>
 #include <iostream>
 #include <string>
-
-// moving cd to a separate function to stop making main bigger
- static void cd(const std::string&input) {
-  std::error_code ec{};
-   // this checks whether the user only provides cd as input, triggering an error message asking for identifying the directory
-   // and returning to evade it to go down and execute the others if's
-   if (input == "cd") {
-     std::cout << "Error: please specify directory." << "\n";
-     return;
-   }
-   // this provides the cd ~ function that takes you to the home of you OS, in this case using std::getenv on
-   // std::filesystem current_path.
-   if (input == "cd ~") {
-     std::filesystem::current_path(std::getenv("HOME"));
-     std::system("pwd");
-     return;
-   }
-   // this handles the movement between directories
-   if (input.starts_with("cd ")) {
-     std::filesystem::current_path(input.substr(3), ec);
-   }
-   // error code handler in case the user don't provide a directory that exist
-   if (ec) {
-     std::cout << "Error: " << ec.message() << "\n";
-   } else {
-     // prints current working directory after checking for error
-     std::system("pwd");
-   };
-};
-
-static void clear() {
-    std::cout << "\033[2J" << "\033[1;1H" << std::flush; // using ANSI escape sequences to clear terminal instead of doing
-  // it by std::system
-}
 
 
 int main() {
