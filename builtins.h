@@ -9,4 +9,5 @@
 
 void cd(const std::string& input);
 void clear();
+void promptLine();
 #endif //TESTLEARN_BUILTINS_H

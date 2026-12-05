@@ -23,7 +23,6 @@ void cd(const std::string&input) {
     // std::filesystem current_path.
     if (input == "cd ~") {
         std::filesystem::current_path(std::getenv("HOME"));
-        std::system("pwd");
         return;
     }
     // this handles the movement between directories
@@ -35,14 +34,18 @@ void cd(const std::string&input) {
         std::cerr << red  << "Error: " << ec.message() << defaultColor << "\n"; // adding colors and going back to default one after error print
         // also using std::cerr since it doesn't buffer and prints it if the program somehow crashes, colors red and default go into variables
         // with constexpr std::string_view
-    } else {
-        // prints current working directory after checking for error
-        std::system("pwd");
-    };
+    }
 };
-
 
 void clear() {
     std::cout << "\033[2J" << "\033[1;1H" << std::flush; // using ANSI escape sequences to clear terminal instead of doing
-    // it by std::system using cout to pass it and flush to terminate the session
+    // it by std::system using cout to pass it and flush to clean the RAM buffer
+}
+
+void promptLine() {
+std::filesystem::path cwd{std::filesystem::current_path()}; // accesing the filesystem path to then put it in a variable
+    // in that variable I access the filesystem current path so thee one where I am at
+    // and then I attach the string of that path to the terminal with the cout function, adding cwd.string() which gets
+    // the current_path() value from above
+ std::cout << "[" << cwd.string() << "]$" << " " << std::flush;
 }

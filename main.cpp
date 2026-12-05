@@ -6,6 +6,7 @@
 
 
 int main() {
+  promptLine();
   {
     std::string input{};
     // I initialize this variable as an empty variable here
@@ -23,6 +24,9 @@ int main() {
       else {
         std::system(input.c_str());
       }
+      promptLine(); // since we put the function outside the chain of if's/else's this will execute no matter what condition is meet
+      // the bad part is that the loop finishes if the user says exit or CTRL + D closing the loop, so the last seen thing will be the
+      // I.E [/home/archive/CLionProjects/testlearn/cmake-build-debug]$ ^D
     }
   }
 return 0;
